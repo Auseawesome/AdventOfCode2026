@@ -20,4 +20,5 @@ Planned languages:
 - JavaScript
 - C
 - C++
+- Zig
 - And many more
