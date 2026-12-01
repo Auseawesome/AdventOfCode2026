@@ -16,12 +16,8 @@ Module Program
                            Take 3
                            Select num
                         
-                Dim product = 1
-                
-                For Each id In ids
-                    product *= id
-                Next
-                
+                Dim product = ids.Aggregate(1, Function(current, id) current*id)
+
                 Console.WriteLine($"The product is: {product}")
             End Using
         Catch e As IOException
