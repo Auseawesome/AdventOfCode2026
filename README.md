@@ -1,0 +1,23 @@
+## Advent Of Code 2026
+
+This repo stores all my solutions for the advent of code 2026.
+Inspired by [ChiefArug](https://github.com/ChiefArug/AoC-2026), I am using many different programming languages.
+
+However, unlike Arug, I am using a different language for each part of each day, netting me 24 different languages.
+
+Current languages:
+1-1: Rust
+1-2: Visual Basic (.Net 10)
+
+Planned languages:
+Python
+C#
+Haskell
+F#
+GDScript
+Java
+Kotlin
+JavaScript
+C
+C++
+And Many More
