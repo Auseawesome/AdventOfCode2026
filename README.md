@@ -9,6 +9,7 @@ Current languages:
 - 1-1: Rust
 - 1-2: Visual Basic (.Net 10)
 - 2-1: Brainfuck (God this one took so long)
+- 2-2: Libreoffice Formulas
 
 Planned languages:
 - Python
