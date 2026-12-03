@@ -10,7 +10,8 @@
             "request": "launch",
             "program": "${workspaceRoot}/build/Day3-2",
             "args": [],
-            "cwd": "${workspaceRoot}"
+            "cwd": "${workspaceRoot}",
+            "preLaunchTask": "CMake: build"
         }
     ]
 }
