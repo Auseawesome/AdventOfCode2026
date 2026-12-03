@@ -5,6 +5,10 @@
 
 const long SIZE = 1024;
 
+long cToI(long x, long y) {
+    return x + (y*SIZE);
+}
+
 int main(void)
 {
     bool* trees = (bool*)malloc(SIZE*SIZE*sizeof(bool));
@@ -16,15 +20,48 @@ int main(void)
     size_t len = 0;
     ssize_t read;
     int lineIndex = 0;
-    while ((read = getline(&line, &len, stdin)) != -1) {
+    FILE* fptr = fopen("data.txt", "r");
+    while ((read = getline(&line, &len, fptr)) != -1) {
         if (read <= 1) {
             break;
         }
         for (long i = 0; i < read; i++) {
-            trees[(lineIndex*SIZE) + i] = line[i] == '#';
+            trees[cToI(i, lineIndex)] = line[i] == '#';
         }
         lineIndex++;
     };
     free(line);
+
+    long count = 0;
+
+    for (long x = 0; x < SIZE - 1; x++) {
+        for (long y = 0; y < SIZE - 1; y++) {
+            long topLeft = cToI(x, y);
+            if (!trees[topLeft]) {
+                continue;
+            }
+            for (long length = 1; length < SIZE - x && length < SIZE - y; length++) {
+                for (long perp = 0; length + perp < SIZE - y && x >= perp; perp++) {
+                    long topRight = cToI(x + length, y + perp);
+                    if (!trees[topRight])
+                    {
+                        continue;
+                    }
+                    long bottomRight = cToI(x + length - perp, y + length + perp);
+                    if (!trees[bottomRight])
+                    {
+                        continue;
+                    }
+                    long bottomLeft = cToI(x - perp, y + length);
+                    if (!trees[bottomLeft])
+                    {
+                        continue;
+                    }
+                    count++;
+                }
+            }
+        }
+    }
+    printf("%ld\n", count);
     return 0;
 }

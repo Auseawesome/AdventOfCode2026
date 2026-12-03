@@ -11,6 +11,7 @@ Current languages:
 - 2-1: Brainfuck (God this one took so long)
 - 2-2: Libreoffice Formulas
 - 3-1: COBOL
+- 3-2: C
 
 Planned languages:
 - Python
@@ -21,7 +22,6 @@ Planned languages:
 - Java
 - Kotlin
 - JavaScript
-- C
 - C++
 - Zig
 - And many more
