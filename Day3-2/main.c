@@ -45,22 +45,14 @@ int main(void)
             }
             for (long length = 1; length < size - x && length < size - y; length++) {
                 for (long perp = 0; length + perp < size - y && x >= perp; perp++) {
+                    // Branch prediction means short circuiting actually decreases performance
                     long topRight = cToI(x + length, y + perp);
-                    if (!trees[topRight])
-                    {
-                        continue;
-                    }
                     long bottomRight = cToI(x + length - perp, y + length + perp);
-                    if (!trees[bottomRight])
-                    {
-                        continue;
-                    }
                     long bottomLeft = cToI(x - perp, y + length);
-                    if (!trees[bottomLeft])
+                    if (trees[topRight] & trees[bottomRight] & trees[bottomLeft])
                     {
-                        continue;
+                        count++;
                     }
-                    count++;
                 }
             }
         }
