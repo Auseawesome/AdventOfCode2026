@@ -11,8 +11,8 @@ long cToI(long x, long y) {
 
 int main(void)
 {
+    bool pointerInit = false;
     bool* trees;
-
 
     char *line = NULL;
     size_t len = 0;
@@ -20,7 +20,8 @@ int main(void)
     int lineIndex = 0;
     FILE* fptr = fopen("data.txt", "r");
     while ((read = getline(&line, &len, fptr)) != -1) {
-        if (trees == NULL) {
+        if (!pointerInit) {
+            pointerInit = true;
             size = read - 1;
             trees = (bool*)calloc(size*size, sizeof(bool));
         }
