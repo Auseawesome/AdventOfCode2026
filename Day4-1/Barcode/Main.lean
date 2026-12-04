@@ -34,5 +34,12 @@ partial def fitBarcodes (stream : IO.FS.Stream) (i : Nat) : IO Nat := do
     fitBarcodes stream (i + new)
 
 def main : IO Unit := do
-  let result <- fitBarcodes (<- IO.getStdin) 0
-  IO.println result
+  let fileName := (⟨"data.txt"⟩ : System.FilePath)
+  let filePresent <- fileName.pathExists
+  if not filePresent then
+    (<- IO.getStderr).putStrLn "Cannot find data file, data.txt"
+  else
+    let handle <- IO.FS.Handle.mk fileName IO.FS.Mode.read
+
+    let result <- fitBarcodes (IO.FS.Stream.ofHandle handle) 0
+    IO.println result
