@@ -25,11 +25,14 @@ partial def tryFitBarcode (i : Nat) : List Char -> Nat
     else
       tryFitBarcode (i + 1) bar
 
-def fitBarcode : String -> Nat
-  | "" => 0
-  | bar => tryFitBarcode 1 bar.toList
+partial def fitBarcodes (stream : IO.FS.Stream) (i : Nat) : IO Nat := do
+  let bar := (<- stream.getLine).dropEndWhile Char.isWhitespace
+  if bar.isEmpty then
+    return i
+  else
+    let new := tryFitBarcode 1 bar.copy.toList
+    fitBarcodes stream (i + new)
 
 def main : IO Unit := do
-  let stdin <- IO.getStdin
-  let bar := (<- stdin.getLine).dropEndWhile Char.isWhitespace
-  IO.println (fitBarcode bar.copy)
+  let result <- fitBarcodes (<- IO.getStdin) 0
+  IO.println result
