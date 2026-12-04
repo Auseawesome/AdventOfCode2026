@@ -1,0 +1,10 @@
+name = "Barcode"
+version = "0.1.0"
+defaultTargets = ["barcode"]
+
+[[lean_lib]]
+name = "Barcode"
+
+[[lean_exe]]
+name = "barcode"
+root = "Main"
