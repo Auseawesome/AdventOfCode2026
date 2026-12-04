@@ -12,6 +12,7 @@ Current languages:
 - 2-2: Libreoffice Formulas
 - 3-1: COBOL
 - 3-2: C
+- 4-1: Lean
 
 Planned languages:
 - Python
