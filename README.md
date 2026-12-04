@@ -25,4 +25,7 @@ Planned languages:
 - Kotlin
 - JavaScript
 - Zig
+- Lua
+- Ruby
+- Elixir
 - And many more
