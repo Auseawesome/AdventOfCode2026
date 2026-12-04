@@ -13,6 +13,7 @@ Current languages:
 - 3-1: COBOL
 - 3-2: C
 - 4-1: Lean
+- 4-2: C++
 
 Planned languages:
 - Python
@@ -23,6 +24,5 @@ Planned languages:
 - Java
 - Kotlin
 - JavaScript
-- C++
 - Zig
 - And many more
