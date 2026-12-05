@@ -41,9 +41,9 @@ applyButtonsToInt (remain, exhaust) bs n = if' (IntSet.null r'') (n, Nothing) $ 
                                                r'' = IntSet.difference r' exhaust
 
 filterResults :: (IntSet, IntSet) -> [(Int, Maybe (IntSet))] -> (IntSet, IntSet)
-filterResults inp      []                = inp
-filterResults (re, ex) ((n, Nothing):rs) = filterResults (re, IntSet.insert n ex) rs
-filterResults (re, ex) ((_, Just nr):rs) = filterResults (IntSet.union re nr, ex) rs
+filterResults inp rs = foldl' filterResult inp rs
+                     where filterResult (re, ex) (n, Nothing) = (re, IntSet.insert n ex)
+                           filterResult (re, ex) (_, Just nr) = (IntSet.union re nr, ex)
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp@(remain, exhaust) bs = (finalRemain, newEx)
