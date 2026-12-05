@@ -28,4 +28,7 @@ Planned languages:
 - Lua
 - Ruby
 - Elixir
-- And many more
+- Idris
+- Scala
+- Go
+- Fortran
