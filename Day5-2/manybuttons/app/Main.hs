@@ -47,9 +47,12 @@ filterResult :: (Int, Maybe (IntSet)) -> ButtonRes -> ButtonRes
 filterResult (n, Nothing) res = res { ex = IntSet.insert n $ ex res}
 filterResult (_, Just nr) res = res { re = IntSet.union nr $ re res}
 
+applyAndFilter :: [Button] -> Int -> ButtonRes -> ButtonRes
+applyAndFilter bs n inp = ((filterResult).(applyButtonsToInt inp bs)) n inp
+
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp bs = ButtonRes newRe newEx
-                    where (ButtonRes preRe newEx) = IntSet.foldr' ((filterResult).(applyButtonsToInt inp bs)) inp $ re inp
+                    where (ButtonRes preRe newEx) = IntSet.foldr' (applyAndFilter bs) inp $ re inp
                           newRe = IntSet.difference preRe newEx
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
