@@ -14,6 +14,7 @@ Current languages:
 - 3-2: C
 - 4-1: Lean
 - 4-2: C++
+- 5-1: Elixir
 
 Planned languages:
 - Python
@@ -27,7 +28,6 @@ Planned languages:
 - Zig
 - Lua
 - Ruby
-- Elixir
 - Idris
 - Scala
 - Go
