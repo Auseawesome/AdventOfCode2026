@@ -31,38 +31,41 @@ parseButton ('[':a:'-':'>':b:"]") = replace (digitToInt a) (digitToInt b)
 parseButtons :: String -> [Button]
 parseButtons = (map parseButton) . words
 
-type ButtonRes = (IntSet, IntSet)
+data ButtonRes = ButtonRes {re :: IntSet, ex :: IntSet}
+
+resInit :: ButtonRes
+resInit = ButtonRes (IntSet.singleton 0) IntSet.empty
 
 applyButtonsToInt :: ButtonRes -> [Button] -> Int -> (Int, Maybe (IntSet))
-applyButtonsToInt (remain, exhaust) bs n = if (IntSet.null r'') then (n, Nothing) else (n, Just r'')
-                                         where r   = IntSet.fromList (map ($ n) bs)
-                                               r'  = IntSet.difference r remain
-                                               r'' = IntSet.difference r' exhaust
+applyButtonsToInt res bs n = if (IntSet.null r'') then (n, Nothing) else (n, Just r'')
+                           where r   = IntSet.fromList (map ($ n) bs)
+                                 r'  = IntSet.difference r  $ re res
+                                 r'' = IntSet.difference r' $ ex res
 
 filterResults :: ButtonRes -> [(Int, Maybe (IntSet))] -> ButtonRes
 filterResults inp rs = foldl' filterResult inp rs
-                     where filterResult (re, ex) (n, Nothing) = (re, IntSet.insert n ex)
-                           filterResult (re, ex) (_, Just nr) = (IntSet.union re nr, ex)
+                     where filterResult res (n, Nothing) = res { ex = IntSet.insert n $ ex res}
+                           filterResult res (_, Just nr) = res { re = IntSet.union nr $ re res}
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
-applyButtons inp@(remain, exhaust) bs = (finalRemain, newEx)
-                                      where results :: [(Int, Maybe IntSet)]
-                                            results = IntSet.foldr' ((:).(applyButtonsToInt inp bs)) [] remain
+applyButtons inp bs = ButtonRes finalRemain newEx
+                    where results :: [(Int, Maybe IntSet)]
+                          results = IntSet.foldr' ((:).(applyButtonsToInt inp bs)) [] $ re inp
 
-                                            (preRe, preEx) = filterResults inp results
-                                            noExhaust    = IntSet.difference preRe preEx
-                                            finalRemain  = IntSet.filter (< maxSize) noExhaust
+                          (ButtonRes preRe preEx) = filterResults inp results
+                          noExhaust    = IntSet.difference preRe preEx
+                          finalRemain  = IntSet.filter (< maxSize) noExhaust
 
-                                            newEx = IntSet.union preEx $ IntSet.filter (>= maxSize) noExhaust
+                          newEx = IntSet.union preEx $ IntSet.filter (>= maxSize) noExhaust
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
-applyButtonsRecurse inp@(remain, _) bs | IntSet.null remain = inp
-                                       | otherwise       = applyButtonsRecurse (applyButtons inp bs) bs
+applyButtonsRecurse inp bs | IntSet.null $ re inp = inp
+                           | otherwise            = applyButtonsRecurse (applyButtons inp bs) bs
 
 getFinalResults :: ButtonRes -> Int
-getFinalResults (_, ex) = IntSet.foldr' (+) 0 (IntSet.filter (< 10000) ex)
+getFinalResults res = IntSet.foldr' (+) 0 (IntSet.filter (< 10000) $ ex res)
 
 main :: IO()
 main = do
     fileData <- readFile "data.txt"
-    print $ getFinalResults $ applyButtonsRecurse (IntSet.singleton(0), IntSet.empty) $ parseButtons fileData
+    print $ getFinalResults $ applyButtonsRecurse resInit $ parseButtons fileData
