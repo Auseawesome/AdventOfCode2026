@@ -15,11 +15,11 @@ Current languages:
 - 4-1: Lean
 - 4-2: C++
 - 5-1: Elixir
+- 5-2: Haskell
 
 Planned languages:
 - Python
 - C#
-- Haskell
 - F#
 - GDScript
 - Java
