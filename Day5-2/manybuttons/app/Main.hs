@@ -50,7 +50,7 @@ applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp bs = ButtonRes newRe newEx
                     where (ButtonRes preRe preEx) = IntSet.foldr' ((filterResult).(applyButtonsToInt inp bs)) inp $ re inp
 
-                          (small, large) = IntSet.partition (< maxSize) preRe
+                          (small, large) = IntSet.spanAntitone (< maxSize) preRe
                           newRe          = IntSet.difference small preEx
                           
 
