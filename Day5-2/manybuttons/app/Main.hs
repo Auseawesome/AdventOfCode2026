@@ -13,7 +13,6 @@ oct n = (n `mod` 8) + oct (n `div` 8) * 10
 
 replace :: Int -> Int -> Button
 replace a b n | n == a    = b
-              | n == 0    = 0
               | n < 10    = n
               | otherwise = (r (n `mod` 10)) + r (n `div` 10) * 10
               where r = replace a b
