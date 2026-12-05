@@ -50,10 +50,10 @@ applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp bs = ButtonRes finalRemain newEx
                     where (ButtonRes preRe preEx) = IntSet.foldr' ((filterResult).(applyButtonsToInt inp bs)) inp $ re inp
 
-                          noExhaust    = IntSet.difference preRe preEx
-                          finalRemain  = IntSet.filter (< maxSize) noExhaust
+                          noExhaust               = IntSet.difference preRe preEx
+                          (finalRemain, tooLarge)  = IntSet.partition (< maxSize) noExhaust
 
-                          newEx = IntSet.union preEx $ IntSet.filter (>= maxSize) noExhaust
+                          newEx = IntSet.union preEx tooLarge
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
 applyButtonsRecurse inp bs | IntSet.null $ re inp = inp
