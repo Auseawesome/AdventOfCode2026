@@ -37,10 +37,11 @@ resInit :: ButtonRes
 resInit = ButtonRes (IntSet.singleton 0) IntSet.empty
 
 applyButtonsToInt :: ButtonRes -> [Button] -> Int -> (Int, Maybe (IntSet))
-applyButtonsToInt res bs n = if (IntSet.null r'') then (n, Nothing) else (n, Just r'')
-                           where r   = IntSet.fromList (map ($ n) bs)
-                                 r'  = IntSet.difference r  $ re res
-                                 r'' = IntSet.difference r' $ ex res
+applyButtonsToInt res bs n = if (IntSet.null r''') then (n, Nothing) else (n, Just r''')
+                           where r    = IntSet.fromList (map ($ n) bs)
+                                 r'   = IntSet.difference r  $ re res
+                                 r''  = IntSet.difference r' $ ex res
+                                 r''' = IntSet.takeWhileAntitone (< maxSize) r''
 
 filterResult :: (Int, Maybe (IntSet)) -> ButtonRes -> ButtonRes
 filterResult (n, Nothing) res = res { ex = IntSet.insert n $ ex res}
@@ -48,13 +49,8 @@ filterResult (_, Just nr) res = res { re = IntSet.union nr $ re res}
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp bs = ButtonRes newRe newEx
-                    where (ButtonRes preRe preEx) = IntSet.foldr' ((filterResult).(applyButtonsToInt inp bs)) inp $ re inp
-
-                          (small, large) = IntSet.spanAntitone (< maxSize) preRe
-                          newRe          = IntSet.difference small preEx
-                          
-
-                          newEx = IntSet.union preEx large
+                    where (ButtonRes preRe newEx) = IntSet.foldr' ((filterResult).(applyButtonsToInt inp bs)) inp $ re inp
+                          newRe = IntSet.difference preRe newEx
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
 applyButtonsRecurse inp bs | IntSet.null $ re inp = inp
