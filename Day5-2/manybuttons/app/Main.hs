@@ -36,19 +36,15 @@ data ButtonRes = ButtonRes {re :: IntSet, ex :: IntSet}
 resInit :: ButtonRes
 resInit = ButtonRes (IntSet.singleton 0) IntSet.empty
 
-applyButtonsToInt :: ButtonRes -> [Button] -> Int -> Either Int IntSet
-applyButtonsToInt res bs n = if (IntSet.null r3) then Left n else Right r3
-                           where r0 = IntSet.fromList (map ($ n) bs)
-                                 r1 = IntSet.difference r0 $ re res
-                                 r2 = IntSet.difference r1 $ ex res
-                                 r3 = IntSet.takeWhileAntitone (< maxSize) r2
-
-filterResult :: Either Int IntSet -> ButtonRes -> ButtonRes
-filterResult (Left  ne) res = res { ex = IntSet.insert ne $ ex res}
-filterResult (Right nr) res = res { re = IntSet.union  nr $ re res}
-
 applyAndFilter :: [Button] -> Int -> ButtonRes -> ButtonRes
-applyAndFilter bs n inp = filterResult (applyButtonsToInt inp bs n) inp
+applyAndFilter bs n inp = if (IntSet.null r3) then
+                            inp { ex = IntSet.insert n $ ex inp} 
+                          else 
+                            inp { re = IntSet.union r3 $ re inp}
+                        where r0 = IntSet.fromList (map ($ n) bs)
+                              r1 = IntSet.difference r0 $ re inp
+                              r2 = IntSet.difference r1 $ ex inp
+                              r3 = IntSet.takeWhileAntitone (< maxSize) r2
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp bs = ButtonRes newRe newEx
