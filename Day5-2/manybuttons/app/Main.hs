@@ -42,17 +42,14 @@ applyButtonsToInt res bs n = if (IntSet.null r'') then (n, Nothing) else (n, Jus
                                  r'  = IntSet.difference r  $ re res
                                  r'' = IntSet.difference r' $ ex res
 
-filterResults :: ButtonRes -> [(Int, Maybe (IntSet))] -> ButtonRes
-filterResults inp rs = foldl' filterResult inp rs
-                     where filterResult res (n, Nothing) = res { ex = IntSet.insert n $ ex res}
-                           filterResult res (_, Just nr) = res { re = IntSet.union nr $ re res}
+filterResult :: ButtonRes -> (Int, Maybe (IntSet)) -> ButtonRes
+filterResult res (n, Nothing) = res { ex = IntSet.insert n $ ex res}
+filterResult res (_, Just nr) = res { re = IntSet.union nr $ re res}
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp bs = ButtonRes finalRemain newEx
-                    where results :: [(Int, Maybe IntSet)]
-                          results = IntSet.foldr' ((:).(applyButtonsToInt inp bs)) [] $ re inp
+                    where (ButtonRes preRe preEx) = IntSet.foldr' ((flip filterResult).(applyButtonsToInt inp bs)) inp $ re inp
 
-                          (ButtonRes preRe preEx) = filterResults inp results
                           noExhaust    = IntSet.difference preRe preEx
                           finalRemain  = IntSet.filter (< maxSize) noExhaust
 
