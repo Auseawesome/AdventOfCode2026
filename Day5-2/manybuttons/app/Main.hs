@@ -7,6 +7,9 @@ import qualified Data.IntSet as IntSet
 
 type Button = Int -> Int
 
+maxSize :: Int
+maxSize = 10000
+
 oct :: Button
 oct 0 = 0
 oct n = (n `mod` 8) + oct (n `div` 8) * 10
@@ -52,9 +55,9 @@ applyButtons inp@(remain, exhaust) bs = (finalRemain, newEx)
 
                                             (preRe, preEx) = filterResults inp results
                                             noExhaust    = IntSet.difference preRe preEx
-                                            finalRemain  = IntSet.filter (< 10000) noExhaust
+                                            finalRemain  = IntSet.filter (< maxSize) noExhaust
 
-                                            newEx = IntSet.union preEx $ IntSet.filter (> 9999) noExhaust
+                                            newEx = IntSet.union preEx $ IntSet.filter (>= maxSize) noExhaust
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
 applyButtonsRecurse inp@(remain, _) bs | IntSet.null remain = inp
