@@ -31,14 +31,10 @@ parseButton ('[':a:'-':'>':b:"]") = replace (digitToInt a) (digitToInt b)
 parseButtons :: String -> [Button]
 parseButtons = (map parseButton) . words
 
-if' :: Bool -> a -> a -> a
-if' True  a _ = a
-if' False _ b = b
-
 type ButtonRes = (IntSet, IntSet)
 
 applyButtonsToInt :: ButtonRes -> [Button] -> Int -> (Int, Maybe (IntSet))
-applyButtonsToInt (remain, exhaust) bs n = if' (IntSet.null r'') (n, Nothing) $ (n, Just r'')
+applyButtonsToInt (remain, exhaust) bs n = if (IntSet.null r'') then (n, Nothing) else (n, Just r'')
                                          where r   = IntSet.fromList (map ($ n) bs)
                                                r'  = IntSet.difference r remain
                                                r'' = IntSet.difference r' exhaust
