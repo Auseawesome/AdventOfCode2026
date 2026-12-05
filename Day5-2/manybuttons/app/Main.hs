@@ -41,28 +41,21 @@ applyButtonsToInt (remain, exhaust) bs n = if' (IntSet.null r'') (n, Nothing) $ 
                                                r'  = IntSet.difference r remain
                                                r'' = IntSet.difference r' exhaust
 
-filterExhausted :: IntSet -> [(Int, Maybe (IntSet))] -> IntSet
-filterExhausted ex []                = ex
-filterExhausted ex ((n, Nothing):rs) = filterExhausted (IntSet.insert n ex) rs
-filterExhausted ex (_           :rs) = filterExhausted ex rs
-
-filterRemaining :: IntSet -> [(Int, Maybe IntSet)] -> IntSet
-filterRemaining re []                = re
-filterRemaining re ((_, Just nr):rs) = filterRemaining (IntSet.union re nr) rs
-filterRemaining re (_           :rs) = filterExhausted re rs
+filterResults :: (IntSet, IntSet) -> [(Int, Maybe (IntSet))] -> (IntSet, IntSet)
+filterResults inp      []                = inp
+filterResults (re, ex) ((n, Nothing):rs) = filterResults (re, IntSet.insert n ex) rs
+filterResults (re, ex) ((_, Just nr):rs) = filterResults (IntSet.union re nr, ex) rs
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp@(remain, exhaust) bs = (finalRemain, newEx)
                                       where results :: [(Int, Maybe IntSet)]
                                             results = IntSet.foldr' ((:).(applyButtonsToInt inp bs)) [] remain
 
-                                            prelimEx = filterExhausted exhaust results
-
-                                            prelimRemain = filterRemaining remain results
-                                            noExhaust    = IntSet.difference prelimRemain prelimEx
+                                            (preRe, preEx) = filterResults inp results
+                                            noExhaust    = IntSet.difference preRe preEx
                                             finalRemain  = IntSet.filter (< 10000) noExhaust
 
-                                            newEx = IntSet.union prelimEx $ IntSet.filter (> 9999) noExhaust
+                                            newEx = IntSet.union preEx $ IntSet.filter (> 9999) noExhaust
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
 applyButtonsRecurse inp@(remain, _) bs | IntSet.null remain = inp
