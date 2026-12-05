@@ -56,7 +56,7 @@ applyButtonsRecurse inp bs | IntSet.null $ re inp = inp
                            | otherwise            = applyButtonsRecurse (applyButtons inp bs) bs
 
 getFinalResults :: ButtonRes -> Int
-getFinalResults res = IntSet.foldr' (+) 0 (IntSet.filter (< 10000) $ ex res)
+getFinalResults res = IntSet.foldr' (+) 0 $ ex res
 
 main :: IO()
 main = do
