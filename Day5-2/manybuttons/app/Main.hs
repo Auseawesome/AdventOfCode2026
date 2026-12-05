@@ -2,8 +2,8 @@ module Main(main) where
 
 import Data.Char
 import Data.List
-import Data.Set (Set)
-import qualified Data.Set as Set
+import Data.IntSet (IntSet)
+import qualified Data.IntSet as IntSet
 
 type Button = Int -> Int
 
@@ -33,45 +33,45 @@ if' :: Bool -> a -> a -> a
 if' True  a _ = a
 if' False _ b = b
 
-type ButtonRes = (Set Int, Set Int)
+type ButtonRes = (IntSet, IntSet)
 
-applyButtonsToInt :: ButtonRes -> [Button] -> Int -> (Int, Maybe (Set Int))
-applyButtonsToInt (remain, exhaust) bs n = if' (Set.null r'') (n, Nothing) $ (n, Just r'')
-                                         where r   = Set.fromList (map ($ n) bs)
-                                               r'  = Set.difference r remain
-                                               r'' = Set.difference r' exhaust
+applyButtonsToInt :: ButtonRes -> [Button] -> Int -> (Int, Maybe (IntSet))
+applyButtonsToInt (remain, exhaust) bs n = if' (IntSet.null r'') (n, Nothing) $ (n, Just r'')
+                                         where r   = IntSet.fromList (map ($ n) bs)
+                                               r'  = IntSet.difference r remain
+                                               r'' = IntSet.difference r' exhaust
 
-filterExhausted :: Set Int -> [(Int, Maybe (Set Int))] -> Set Int
+filterExhausted :: IntSet -> [(Int, Maybe (IntSet))] -> IntSet
 filterExhausted ex []                = ex
-filterExhausted ex ((n, Nothing):rs) = filterExhausted (Set.insert n ex) rs
+filterExhausted ex ((n, Nothing):rs) = filterExhausted (IntSet.insert n ex) rs
 filterExhausted ex (_           :rs) = filterExhausted ex rs
 
-filterRemaining :: Set Int -> [(Int, Maybe (Set Int))] -> Set Int
+filterRemaining :: IntSet -> [(Int, Maybe IntSet)] -> IntSet
 filterRemaining re []                = re
-filterRemaining re ((_, Just nr):rs) = filterRemaining (Set.union re nr) rs
+filterRemaining re ((_, Just nr):rs) = filterRemaining (IntSet.union re nr) rs
 filterRemaining re (_           :rs) = filterExhausted re rs
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
 applyButtons inp@(remain, exhaust) bs = (finalRemain, newEx)
-                                      where results :: [(Int, Maybe (Set Int))]
-                                            results = Set.foldr' ((:).(applyButtonsToInt inp bs)) [] remain
+                                      where results :: [(Int, Maybe IntSet)]
+                                            results = IntSet.foldr' ((:).(applyButtonsToInt inp bs)) [] remain
 
                                             prelimEx = filterExhausted exhaust results
 
                                             prelimRemain = filterRemaining remain results
-                                            noExhaust    = Set.difference prelimRemain prelimEx
-                                            finalRemain  = Set.filter (< 10000) noExhaust
+                                            noExhaust    = IntSet.difference prelimRemain prelimEx
+                                            finalRemain  = IntSet.filter (< 10000) noExhaust
 
-                                            newEx = Set.union prelimEx $ Set.filter (> 9999) noExhaust
+                                            newEx = IntSet.union prelimEx $ IntSet.filter (> 9999) noExhaust
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
-applyButtonsRecurse inp@(remain, _) bs | Set.null remain = inp
+applyButtonsRecurse inp@(remain, _) bs | IntSet.null remain = inp
                                        | otherwise       = applyButtonsRecurse (applyButtons inp bs) bs
 
 getFinalResults :: ButtonRes -> Int
-getFinalResults (_, ex) = sum (Set.filter (< 10000) ex)
+getFinalResults (_, ex) = IntSet.foldr' (+) 0 (IntSet.filter (< 10000) ex)
 
 main :: IO()
 main = do
     fileData <- readFile "data.txt"
-    print $ getFinalResults $ applyButtonsRecurse (Set.singleton(0), Set.empty) $ parseButtons fileData
+    print $ getFinalResults $ applyButtonsRecurse (IntSet.singleton(0), IntSet.empty) $ parseButtons fileData
