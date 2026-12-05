@@ -68,7 +68,10 @@ applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
 applyButtonsRecurse inp@(remain, _) bs | Set.null remain = inp
                                        | otherwise       = applyButtonsRecurse (applyButtons inp bs) bs
 
+getFinalResults :: ButtonRes -> Int
+getFinalResults (_, ex) = sum (Set.filter (< 10000) ex)
+
 main :: IO()
 main = do
     fileData <- readFile "data.txt"
-    print $ applyButtonsRecurse (Set.singleton(0), Set.empty) $ parseButtons fileData
+    print $ getFinalResults $ applyButtonsRecurse (Set.singleton(0), Set.empty) $ parseButtons fileData
