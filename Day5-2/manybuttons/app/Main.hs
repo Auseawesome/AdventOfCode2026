@@ -47,13 +47,14 @@ filterResult (n, Nothing) res = res { ex = IntSet.insert n $ ex res}
 filterResult (_, Just nr) res = res { re = IntSet.union nr $ re res}
 
 applyButtons :: ButtonRes -> [Button] -> ButtonRes
-applyButtons inp bs = ButtonRes finalRemain newEx
+applyButtons inp bs = ButtonRes newRe newEx
                     where (ButtonRes preRe preEx) = IntSet.foldr' ((filterResult).(applyButtonsToInt inp bs)) inp $ re inp
 
-                          noExhaust               = IntSet.difference preRe preEx
-                          (finalRemain, tooLarge)  = IntSet.partition (< maxSize) noExhaust
+                          (small, large) = IntSet.partition (< maxSize) preRe
+                          newRe          = IntSet.difference small preEx
+                          
 
-                          newEx = IntSet.union preEx tooLarge
+                          newEx = IntSet.union preEx large
 
 applyButtonsRecurse :: ButtonRes -> [Button] -> ButtonRes
 applyButtonsRecurse inp bs | IntSet.null $ re inp = inp
