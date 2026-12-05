@@ -28,7 +28,7 @@ Planned languages:
 - Zig
 - Lua
 - Ruby
-- Idris
+- Groovy
 - Scala
 - Go
 - Fortran
