@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Scanner;
+import javax.vecmath.Tuple2d;
+import javax.vecmath.Vector2d;
 
 public class GridOrient {
     public static void main(String[] args) {
@@ -34,7 +36,12 @@ public class GridOrient {
         int gridSize = (int) Math.sqrt(connections.size());
         int[][] grid = new int[gridSize][gridSize];
 
-        int[] importantTiles = new int[3];
+        Vector2d[] importantTiles = new Vector2d[3];
+        Vector2d[] desiredLocation = {
+                new Vector2d(47, 30),
+                new Vector2d(29, 59),
+                new Vector2d(56, 35),
+        };
 
         // Set first tile in grid as the one with 2 connections
         var firstTile = connections.keySet().stream().filter(key -> connections.get(key).size() == 2).findAny();
@@ -42,7 +49,7 @@ public class GridOrient {
             System.out.println("No corner tiles exist!");
             return;
         }
-        grid[0][0] = firstTile.get();
+        addToGrid(grid, importantTiles, 0, 0, firstTile.get());
 
         for (int x = 1; x < gridSize; x++) {
             var lastTile = grid[x - 1][0];
@@ -59,7 +66,7 @@ public class GridOrient {
 
             connections.get(presentTile).remove(lastTile);
             lastConnections.remove(presentTile);
-            grid[x][0] = presentTile;
+            addToGrid(grid, importantTiles, x, 0,  presentTile);
         }
         for (int y = 1; y < gridSize; y++) {
             for (int x = 0; x < gridSize; x++) {
@@ -82,14 +89,28 @@ public class GridOrient {
                 }
                 upConnections.remove(presentTile);
                 tileConnections.remove(upTile);
-                grid[x][y] = presentTile;
+                addToGrid(grid, importantTiles, x, y,  presentTile);
             }
         }
+
+        var importantCentre = importantTiles[0];
+        importantCentre.add(importantTiles[1]);
+        importantCentre.add(importantTiles[2]);
+        importantCentre.scale(1.0/3);
+
+        var desiredCentre = desiredLocation[0];
+        desiredCentre.add(desiredLocation[1]);
+        desiredCentre.add(desiredLocation[2]);
+        desiredCentre.scale(1.0/3);
+
+        var translation = new Vector2d(importantCentre);
+        translation.sub((desiredCentre));
     }
 
-    void addToGrid(int[][] grid, int[] importantTiles, int x, int y, int tile) {
+    static void addToGrid(int[][] grid, Vector2d[] importantTiles, int x, int y, int tile) {
         grid[x][y] = tile;
         if (tile < 4) {
+            importantTiles[tile] = new Vector2d(x, y);
         }
     }
 }
