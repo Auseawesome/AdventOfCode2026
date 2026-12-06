@@ -143,8 +143,8 @@ program grid
         y = y + 1
       end if
     end do
-
-    write(*, "(41I5)") grid
+    
+    write(*,*) grid(grid_width/2 + 1, grid_width/2 + 1)
   end block grid_navigation
 
 end program grid
