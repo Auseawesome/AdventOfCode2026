@@ -10,4 +10,3 @@ copyright = "Copyright 2026, Auseawesome"
 [dependencies]
 stdlib.git = "https://github.com/fortran-lang/stdlib"
 stdlib.branch = "stdlib-fpm"
-for_fifo_queue = { git = "https://github.com/jordan4ibanez/for_fifo_queue" }

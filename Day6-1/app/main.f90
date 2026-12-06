@@ -1,15 +1,12 @@
 program grid
   use stdlib_io, only: open, get_line
-  use :: fifo_queue
-  use, intrinsic :: iso_c_binding
   implicit none
 
-  integer :: connections(4, 2000)
+  integer :: connections(4, 5000)
 
   integer :: grid_size
   integer :: grid_width
 
-  grid_size = 0
   connections(:,:) = 0
 
   file_handling: block
@@ -47,13 +44,13 @@ program grid
         read(list_str,*) list
 
         do i = 1, size(list)
-          do j = 1, 5
+          do j = 1, 4
             if (connections(j, start_num) == 0) then
               connections(j, start_num) = list(i)
               exit
             end if
           end do
-          do j = 1, 5
+          do j = 1, 4
             if (connections(j, list(i)) == 0) then
               connections(j, list(i)) = start_num
               exit
@@ -65,25 +62,89 @@ program grid
       end block connecting
 
       call get_line(file, line, stat)
-      grid_size = grid_size + 1
     end do
 
     close(file)
   end block file_handling
 
-  grid_width = int(sqrt(real(grid_size)))
+  size_calc: block
+    integer :: i
+
+    do i = 1, 2000
+      if (connections(1, i) == 0) then
+        grid_size = i
+        grid_width = int(sqrt(real(grid_size)))
+        exit
+      end if
+    end do
+  end block size_calc
 
   grid_navigation: block
-    type(fifo) :: queue
-    integer(c_int) :: queue_i
-    type(c_ptr) :: raw_c_ptr
-    integer(c_int), pointer :: retrieved
+    integer :: light, i, j, k, x, y, grid(grid_width, grid_width)
 
-    integer :: i, grid(grid_width, grid_width)
+    grid(:, :) = 0
 
+    ! Find first light with only 2 connections
     do i = 1, grid_size
-      
+      if (connections(3,i) == 0) then
+        grid(1, 1) = i ! Place at first grid square
+        grid(2, 1) = connections(1, i) ! Place its first connection at the second grid square
+        grid(1, 2) = connections(2, i) ! Place other connection at third grid square
+        exit
+      end if
     end do
+
+    ! Iterate through all grid squares diagonally
+    x = 3
+    y = 1
+    do i = 4, grid_size
+      ! If at the start of a diagonal, find first non-used connection of next light and place it there
+      ! This light should be an edge light, so it shouldn't have 4 connections
+      if (y == 1) then
+        do j = 1, 4
+          light = connections(j, grid(x-1, y))
+          if (light /= grid(x-2, y) .and. connections(4, light) == 0) then
+            grid(x, y) = light
+            exit
+          end if
+        end do
+      else if (x == 1) then
+        do j = 1, 4
+          light = connections(j, grid(x, y-1))
+          if (light /= grid(x, y-2) .and. connections(4, light) == 0) then
+            grid(x, y) = light
+            exit
+          end if
+        end do
+      else
+        check_connected_twice: do j = 1, 4
+          light = connections(j, grid(x, y-1))
+          if (light == grid(x-1, y-1)) then
+            cycle check_connected_twice
+          end if
+          do k = 1, 4
+            if (light == connections(k, grid(x-1, y))) then
+              grid(x, y) = light
+              exit check_connected_twice
+            end if
+          end do
+        end do check_connected_twice
+      end if
+
+      ! Move to next square in diagonal
+      if (y == grid_width) then
+        y = x + 1
+        x = grid_width
+      else if (x == 1) then
+        x = y + 1
+        y = 1
+      else
+        x = x - 1
+        y = y + 1
+      end if
+    end do
+
+    write(*, "(41I5)") grid
   end block grid_navigation
 
 end program grid
