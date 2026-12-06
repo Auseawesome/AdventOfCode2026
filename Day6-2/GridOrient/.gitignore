@@ -1,4 +1,5 @@
 data.txt
+/target/
 ### IntelliJ IDEA ###
 out/
 !**/src/main/**/out/
