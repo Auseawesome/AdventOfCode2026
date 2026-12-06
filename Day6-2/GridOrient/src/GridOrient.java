@@ -36,7 +36,7 @@ public class GridOrient {
         int gridSize = (int) Math.sqrt(connections.size());
         int[][] grid = new int[gridSize][gridSize];
 
-        Vector2d[] importantTiles = new Vector2d[3];
+        Vector2d[] importantTiles = new Vector2d[4];
         Vector2d[] desiredLocation = {
                 new Vector2d(47, 30),
                 new Vector2d(29, 59),
@@ -105,12 +105,20 @@ public class GridOrient {
 
         var translation = new Vector2d(importantCentre);
         translation.sub((desiredCentre));
+
+        var firstAngle = importantCentre.angle(importantTiles[0]);
+        var secondAngle = importantCentre.angle(importantTiles[1]);
+
+        var neededAngle = importantCentre.angle(importantTiles[3]);
     }
 
     static void addToGrid(int[][] grid, Vector2d[] importantTiles, int x, int y, int tile) {
         grid[x][y] = tile;
         if (tile < 4) {
-            importantTiles[tile] = new Vector2d(x, y);
+            importantTiles[tile - 1] = new Vector2d(x, y);
+        }
+        if (tile == 2026) {
+            importantTiles[3] = new Vector2d(x, y);
         }
     }
 }
