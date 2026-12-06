@@ -6,4 +6,5 @@ maintainer = "ajthomasbtb@outlook.com"
 copyright = "Copyright 2026, Auseawesome"
 
 [dependencies]
+stdlib = "*"
 for_fifo_queue = { git = "https://github.com/jordan4ibanez/for_fifo_queue" }
