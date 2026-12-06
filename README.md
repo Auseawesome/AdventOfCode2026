@@ -16,6 +16,7 @@ Current languages:
 - 4-2: C++
 - 5-1: Elixir
 - 5-2: Haskell
+- 6-1: Fortran
 
 Planned languages:
 - Python
@@ -31,4 +32,3 @@ Planned languages:
 - Groovy
 - Scala
 - Go
-- Fortran
