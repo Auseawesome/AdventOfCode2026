@@ -4,11 +4,13 @@ import java.awt.Point
 
 abstract class LocationProvider
 {
+    String self
+
     abstract Point GetLocation()
 
     class BetweenProvider extends LocationProvider
     {
-        String self, a, b
+        String a, b
 
         BetweenProvider(String a, String b)
         {
@@ -31,7 +33,7 @@ abstract class LocationProvider
 
     class AfterProvider extends LocationProvider
     {
-        String self, a, b
+        String a, b
 
         AfterProvider(String a, String b)
         {
@@ -51,7 +53,7 @@ abstract class LocationProvider
 
     class RelativeProvider extends LocationProvider
     {
-        String self, from
+        String from
         Point translation
 
         RelativeProvider(String self, String from, Point translation)
