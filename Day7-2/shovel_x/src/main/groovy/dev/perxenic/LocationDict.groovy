@@ -6,23 +6,18 @@ class LocationDict {
     static HashMap<String, Point> solvedLocations = HashMap.newHashMap(1024)
     static HashMap<String, HashSet<LocationProvider>> unsolvedLocations = HashMap.newHashMap(1024)
 
-    static Point getLocation(String string, String from)
+    static boolean isSolved(String string)
     {
-        if (solvedLocations.containsKey(string))
-        {
-            return solvedLocations[string]
-        }
+        return solvedLocations.containsKey(string)
+    }
 
-        var locProvider = unsolvedLocations[string].stream()
-                .filter {provider -> provider.self != from}
-                .findAny()
+    static void solve(LocationProvider provider)
+    {
+        var deps = provider.GetDependencies().stream().map(solvedLocations::get).toArray(Point)
 
-        if (locProvider.isEmpty())
-        {
-            throw new Error("Cannot find point ${string} from ${from}!")
-        }
+        solvedLocations[provider.self] = provider.GetLocation(deps)
 
-        return locProvider.get().GetLocation()
+        unsolvedLocations.remove(provider.self)
     }
 
     static void AddUnsolvedLocation(String string, LocationProvider provider)
