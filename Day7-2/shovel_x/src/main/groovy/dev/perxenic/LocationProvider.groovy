@@ -8,7 +8,7 @@ abstract class LocationProvider
 
     abstract Point GetLocation()
 
-    class BetweenProvider extends LocationProvider
+    static class BetweenProvider extends LocationProvider
     {
         String a, b
 
@@ -31,7 +31,7 @@ abstract class LocationProvider
         }
     }
 
-    class AfterProvider extends LocationProvider
+    static class AfterProvider extends LocationProvider
     {
         String a, b
 
@@ -51,7 +51,7 @@ abstract class LocationProvider
         }
     }
 
-    class RelativeProvider extends LocationProvider
+    static class RelativeProvider extends LocationProvider
     {
         String from
         Point translation
