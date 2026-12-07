@@ -19,6 +19,7 @@ Current languages:
 - 6-1: Fortran
 - 6-2: Java
 - 7-1: GDScript
+- 7-2: Groovy (In progress)
 
 Planned languages:
 - Python
@@ -29,6 +30,5 @@ Planned languages:
 - Zig
 - Lua
 - Ruby
-- Groovy
 - Scala
 - Go
