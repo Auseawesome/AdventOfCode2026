@@ -17,13 +17,13 @@ Current languages:
 - 5-1: Elixir
 - 5-2: Haskell
 - 6-1: Fortran
+- 6-2: Java
 
 Planned languages:
 - Python
 - C#
 - F#
 - GDScript
-- Java
 - Kotlin
 - JavaScript
 - Zig

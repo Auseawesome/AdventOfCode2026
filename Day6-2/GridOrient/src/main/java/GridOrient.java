@@ -129,7 +129,7 @@ public class GridOrient {
         );
         neededPos.scale(neededLength);
         neededPos.add(desiredCentre);
-        
+
         System.out.println(neededPos);
     }
 
