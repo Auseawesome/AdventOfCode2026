@@ -3,8 +3,14 @@ extends Node
 var locMap: Dictionary[String, LocProvider] = {}
 
 func _ready() -> void:
-	parseLoc("A is at 10606,13707")
-	print(locMap.A)
+	var file = FileAccess.open("res://data.txt", FileAccess.READ)
+	while !file.eof_reached():
+		var line = file.get_line()
+		if line == "":
+			continue
+		parseLoc(line)
+	
+	print(locMap.SHOVEL.get_loc(locMap))
 
 func parseLoc(input: String) -> void:
 	var words = input.split(" ")
