@@ -8,18 +8,19 @@ abstract class LocationProvider
 
     class BetweenProvider extends LocationProvider
     {
-        String a, b
+        String self, a, b
 
         BetweenProvider(String a, String b)
         {
+            this.self = self
             this.a = a
             this.b = b
         }
 
         @Override
         Point GetLocation() {
-            var aLoc = LocationDict.getLocation(a)
-            var bLoc = LocationDict.getLocation(b)
+            var aLoc = LocationDict.getLocation(a, self)
+            var bLoc = LocationDict.getLocation(b, self)
 
             return new Point(
                     (aLoc.x as int + bLoc.x as int).intdiv(2) as int,
@@ -30,18 +31,19 @@ abstract class LocationProvider
 
     class AfterProvider extends LocationProvider
     {
-        String a, b
+        String self, a, b
 
         AfterProvider(String a, String b)
         {
+            this.self = self
             this.a = a
             this.b = b
         }
 
         @Override
         Point GetLocation() {
-            var aLoc = LocationDict.getLocation(a)
-            var bLoc = LocationDict.getLocation(b)
+            var aLoc = LocationDict.getLocation(a, self)
+            var bLoc = LocationDict.getLocation(b, self)
 
             return new Point(2 * aLoc.x as int - bLoc.x as int, 2 * aLoc.y as int - bLoc.y as int)
         }
@@ -49,18 +51,19 @@ abstract class LocationProvider
 
     class RelativeProvider extends LocationProvider
     {
-        String from
+        String self, from
         Point translation
 
-        RelativeProvider(String from, Point translation)
+        RelativeProvider(String self, String from, Point translation)
         {
+            this.self = self
             this.from = from
             this.translation = translation
         }
 
         @Override
         Point GetLocation() {
-            var loc = new Point(LocationDict.getLocation(from))
+            var loc = new Point(LocationDict.getLocation(from, self))
             loc.translate(translation.x as int, translation.y as int)
 
             return loc
