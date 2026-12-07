@@ -1,10 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Scanner;
-import javax.vecmath.Tuple2d;
+import java.util.*;
 import javax.vecmath.Vector2d;
 
 public class GridOrient {
@@ -93,23 +89,75 @@ public class GridOrient {
             }
         }
 
-        var importantCentre = importantTiles[0];
+        var importantCentre = new Vector2d(importantTiles[0]);
         importantCentre.add(importantTiles[1]);
         importantCentre.add(importantTiles[2]);
         importantCentre.scale(1.0/3);
 
-        var desiredCentre = desiredLocation[0];
+        var desiredCentre = new Vector2d(desiredLocation[0]);
         desiredCentre.add(desiredLocation[1]);
         desiredCentre.add(desiredLocation[2]);
         desiredCentre.scale(1.0/3);
 
-        var translation = new Vector2d(importantCentre);
-        translation.sub((desiredCentre));
+        var toFirst = new Vector2d(importantTiles[0]);
+        toFirst.sub(importantCentre);
+        var toSecond = new Vector2d(importantTiles[1]);
+        toSecond.sub(importantCentre);
 
-        var firstAngle = importantCentre.angle(importantTiles[0]);
-        var secondAngle = importantCentre.angle(importantTiles[1]);
+        var toNeeded = new Vector2d(importantTiles[3]);
+        toNeeded.sub(importantCentre);
 
-        var neededAngle = importantCentre.angle(importantTiles[3]);
+        var firstAngle = signedAngle(toFirst);
+        var firstToSecond = angleDifference(firstAngle, signedAngle(toSecond));
+
+        var neededAngle = angleDifference(firstAngle, signedAngle(toNeeded));
+        var neededLength = toNeeded.length();
+
+        var toFirstPrime = new Vector2d(desiredLocation[0]);
+        toFirstPrime.sub(desiredCentre);
+        var toSecondPrime = new Vector2d(desiredLocation[1]);
+        toSecondPrime.sub(desiredCentre);
+
+        var firstAnglePrime = signedAngle(toFirstPrime);
+        var firstToSecondPrime = angleDifference(firstAnglePrime, signedAngle(toSecondPrime));
+
+        var neededAnglePrime = neededAngle * firstToSecond / firstToSecondPrime + firstAnglePrime;
+
+        var neededPos = new Vector2d(
+                Math.cos(neededAnglePrime),
+                Math.sin(neededAnglePrime)
+        );
+        neededPos.scale(neededLength);
+        neededPos.add(desiredCentre);
+        
+        System.out.println(neededPos);
+    }
+
+    static double signedAngle(Vector2d vec)
+    {
+        if (vec.x == 0) {
+            return Math.PI / 2 * Math.signum(vec.y);
+        }
+        var angle = Math.atan(vec.y / vec.x);
+        if (vec.x < 0) {
+            if (vec.y <= 0) {
+                return angle - Math.PI;
+            }
+            return angle + Math.PI;
+        }
+        return angle;
+    }
+
+    static double angleDifference(double from, double to)
+    {
+        var angle = to - from;
+        if (angle > Math.PI) {
+            return angle - Math.TAU;
+        }
+        if (angle < -Math.PI) {
+            return angle + Math.TAU;
+        }
+        return angle;
     }
 
     static void addToGrid(int[][] grid, Vector2d[] importantTiles, int x, int y, int tile) {
