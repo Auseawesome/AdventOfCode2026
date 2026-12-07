@@ -14,6 +14,7 @@ static void main(String[] args) {
     println LocationDict.unsolvedLocations.size()
 }
 
+//TODO: Implement variant of this but to prune between bridges
 static void PruneBridges() {
     var lastRemaining = -1
     while (lastRemaining != LocationDict.unsolvedLocations.size())
