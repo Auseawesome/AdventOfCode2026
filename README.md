@@ -18,12 +18,12 @@ Current languages:
 - 5-2: Haskell
 - 6-1: Fortran
 - 6-2: Java
+- 7-1: GDScript
 
 Planned languages:
 - Python
 - C#
 - F#
-- GDScript
 - Kotlin
 - JavaScript
 - Zig
