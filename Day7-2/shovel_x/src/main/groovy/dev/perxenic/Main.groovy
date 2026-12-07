@@ -20,6 +20,10 @@ static void PruneBridges() {
     {
         lastRemaining = LocationDict.unsolvedLocations.size()
         var opBridge = LocationDict.unsolvedLocations.keySet().stream().filter { node ->
+            if (node == "X")
+            {
+                return false
+            }
             var paths = LocationDict.unsolvedLocations[node]
             paths.size() == 2 && paths.stream().allMatch { provider ->
                 provider instanceof LocationProvider.RelativeProvider
