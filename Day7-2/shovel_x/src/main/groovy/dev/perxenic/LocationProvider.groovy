@@ -12,7 +12,7 @@ abstract class LocationProvider
     {
         String a, b
 
-        BetweenProvider(String a, String b)
+        BetweenProvider(String self, String a, String b)
         {
             this.self = self
             this.a = a
@@ -35,7 +35,7 @@ abstract class LocationProvider
     {
         String a, b
 
-        AfterProvider(String a, String b)
+        AfterProvider(String self, String a, String b)
         {
             this.self = self
             this.a = a
