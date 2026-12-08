@@ -20,6 +20,7 @@ Current languages:
 - 6-2: Java
 - 7-1: GDScript
 - 7-2: Groovy (In progress)
+- 8-1: Go
 
 Planned languages:
 - Python
@@ -31,4 +32,3 @@ Planned languages:
 - Lua
 - Ruby
 - Scala
-- Go
