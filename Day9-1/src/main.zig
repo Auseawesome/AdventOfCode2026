@@ -21,7 +21,8 @@ pub fn main() !void {
         height += 1;
     }
 
-    var grid: Grid = try Grid.construct(allocator, width, height);    
+    var grid: Grid = try Grid.construct(allocator, width, height);
+    defer allocator.free(grid.array);
 
     spliterator.reset();
     var pos: u8 = 0;
