@@ -9,7 +9,7 @@ height: u8,
 array: []u8,
 
 pub fn getAt(self: Grid, x: u8, y: u8) u8 {
-    return self.array[x + y * self.width];
+    return self.array[@as(usize, @intCast(x)) + @as(usize, @intCast(y)) * @as(usize, @intCast(self.width))];
 }
 
 pub fn getConsAt(self: Grid, x: u8, y: u8) Connections.ConFlags {
