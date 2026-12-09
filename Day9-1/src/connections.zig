@@ -5,16 +5,36 @@ pub const ConFlags = packed struct {
     down: bool = false,
 
     pub fn toChar(self: ConFlags) u8 {
-        return switch (self) {
-            .{ .right = true, .up   = true } => 'L',
-            .{ .right = true, .left = true } => '-',
-            .{ .right = true, .down = true } => 'F',
-            .{ .up    = true, .left = true } => 'J',
-            .{ .up    = true, .down = true } => '|',
-            .{ .left  = true, .down = true } => '7',
-            .{} => '.',
-            else   => "#"
-        };
+        if (self.right) {
+            if (self.up) {
+                return 'L';
+            }
+            if (self.left) {
+                return '-';
+            }
+            if (self.down) {
+                return 'F';
+            }
+        }
+        if (self.up) {
+            if (self.left) {
+                return 'J';
+            }
+            if (self.down) {
+                return '|';
+            }
+        }
+        if (self.left) {
+            if (self.down) {
+                return '7';
+            }
+        }
+
+        if (self.flagSum() == 0) {
+            return '.';
+        }
+
+        return '#';
     }
 
     pub fn flagSum(self: ConFlags) u3 {
@@ -22,6 +42,10 @@ pub const ConFlags = packed struct {
              + @as(u3, @intCast(@intFromBool(self.up)))
              + @as(u3, @intCast(@intFromBool(self.left)))
              + @as(u3, @intCast(@intFromBool(self.down)));
+    }
+
+    pub fn invert(self: ConFlags) ConFlags {
+        return @as(ConFlags, @bitCast(~@as(u4, @bitCast(self))));
     }
 };
 
