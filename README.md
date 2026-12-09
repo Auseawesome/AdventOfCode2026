@@ -21,9 +21,9 @@ Current languages:
 - 7-1: GDScript
 - 7-2: Groovy (In progress)
 - 8-1: Go
+- 8-2: Python (In progress)
 
 Planned languages:
-- Python
 - C#
 - F#
 - Kotlin
