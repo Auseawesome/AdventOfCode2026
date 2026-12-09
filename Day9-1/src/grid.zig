@@ -16,6 +16,10 @@ pub fn getConsAt(self: Grid, x: u8, y: u8) Connections.ConFlags {
     return Connections.fromChar(self.getAt(x, y));
 }
 
+pub fn getBlockedAt(self: Grid, x: u8, y: u8) Connections.ConFlags {
+    return Connections.blockedFromChar(self.getAt(x, y));
+}
+
 pub fn construct(allocator: Allocator, width: u8, height: u8) !Grid {
     return .{
         .width = width,
@@ -33,7 +37,7 @@ pub fn connectionsTo(self: Grid, x: u8, y: u8) Connections.ConFlags {
         return .{};
     }
 
-    var cons: Connections = .{};
+    var cons: Connections.ConFlags = .{};
 
     if (x > 0 and self.getConsAt(x-1, y).right) {
         cons.left = true;
@@ -43,12 +47,38 @@ pub fn connectionsTo(self: Grid, x: u8, y: u8) Connections.ConFlags {
         cons.up = true;
     }
 
-    if (x < self.width - 1 and self.getConsAt(x-1, y).left) {
+    if (x < self.width - 1 and self.getConsAt(x+1, y).left) {
         cons.right = true;
     }
 
-    if (y < self.height - 1 and self.getConsAt(x, y-1).up) {
+    if (y < self.height - 1 and self.getConsAt(x, y+1).up) {
         cons.down = true;
+    }
+
+    return cons;
+}
+
+pub fn blockedFrom(self: Grid, x: u8, y: u8) Connections.ConFlags {
+    if (!self.within(x, y)) {
+        return Connections.all();
+    }
+
+    var cons = Connections.all();
+
+    if (x > 0 and !self.getBlockedAt(x-1, y).right) {
+        cons.left = false;
+    }
+
+    if (y > 0 and !self.getBlockedAt(x, y-1).down) {
+        cons.up = false;
+    }
+
+    if (x < self.width - 1 and !self.getBlockedAt(x+1, y).left) {
+        cons.right = false;
+    }
+
+    if (y < self.height - 1 and !self.getBlockedAt(x, y+1).up) {
+        cons.down = false;
     }
 
     return cons;
