@@ -43,6 +43,7 @@ pub fn main() !void {
 
     std.debug.print("\n", .{});
     grid.prettyPrint();
+    std.debug.print("{d}\n", .{grid.calcPrintTime()});
 }
 
 pub fn fillGrid(grid: Grid) u32 {

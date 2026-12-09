@@ -90,3 +90,30 @@ pub fn prettyPrint(self: Grid) void {
         std.debug.print("{s}\n", .{self.array[i..i+self.width]});
     }
 }
+
+fn baseTime(tile: u8) u64 {
+    return switch (tile) {
+        '|' => 2,
+        '-' => 3,
+        'F' => 5,
+        '7' => 7,
+        'L' => 11,
+        'J' => 13,
+        else => 0
+    };
+}
+
+pub fn calcPrintTime(self: Grid) u64 {
+    var result: u64 = 0;
+
+    for (self.array, 0..) |tile, i| {
+        const x = @as(u8, @intCast(i % self.width));
+        const y = @as(u8, @intCast(i / self.width));
+
+        const base = baseTime(tile);
+
+        result += base * (1 + @as(u64, @intCast(y)) + 1000 * @as(u64, @intCast(x)));
+    }
+
+    return result;
+}
