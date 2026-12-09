@@ -5,5 +5,54 @@ pub fn main() !void {
     var gpa: std.heap.DebugAllocator(.{}) = .init;
     const allocator = gpa.allocator();
 
-    try Day9_1.bufferedPrint(try Day9_1.concat(allocator, "Hello", " World"));
+    const data = try std.fs.cwd().readFileAlloc(allocator, "data.txt", 1024*1024);
+
+    try Day9_1.bufferedPrint(data);
+
+    var spliterator = std.mem.splitSequence(u8, data, "\n");
+
+    var height: u8 = 0;
+    var width: u8 = 0;
+    while (spliterator.next()) |line| {
+        if (width == 0) {
+            width = @intCast(line.len);
+        }
+        height += 1;
+    }
+    var grid: []u8 = try allocator.alloc(u8, width * height);
+
+    spliterator.reset();
+    var pos: u8 = 0;
+    while (spliterator.next()) |line| {
+        @memcpy(grid[pos..pos+width], line);
+        pos += width;
+    }
+
+    std.debug.print("{s}\n", .{grid});
+}
+
+// Bit pattern is right, up, left, down
+pub fn bitsToChar(bits: u4) u8 {
+    return switch (bits) {
+        0b1100 => 'L',
+        0b1010 => '-',
+        0b1001 => 'F',
+        0b0110 => 'J',
+        0b0101 => '|',
+        0b0011 => '7',
+        0b0000 => '.',
+        else   => "#"
+    };
+}
+
+pub fn charToBits(char: u8) u4 {
+    return switch (char) {
+        'L'  => 0b1100,
+        '-'  => 0b1010,
+        'F'  => 0b1001,
+        'J'  => 0b0110,
+        '|'  => 0b0101,
+        '7'  => 0b0011,
+        else => 0b0000
+    };
 }
