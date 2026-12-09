@@ -17,6 +17,9 @@ pub fn main() !void {
         if (width == 0) {
             width = @intCast(line.len);
         }
+        if (line.len == 0) {
+            continue;
+        }
         height += 1;
     }
 
