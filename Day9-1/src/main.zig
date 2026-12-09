@@ -9,8 +9,6 @@ pub fn main() !void {
 
     const data = try std.fs.cwd().readFileAlloc(allocator, "data.txt", 1024*1024);
 
-    try Day9_1.bufferedPrint(data);
-
     var spliterator = std.mem.splitSequence(u8, data, "\n");
 
     var height: u8 = 0;
@@ -26,14 +24,14 @@ pub fn main() !void {
     defer allocator.free(grid.array);
 
     spliterator.reset();
-    var pos: u8 = 0;
+    var pos: usize = 0;
     while (spliterator.next()) |line| {
-        @memcpy(grid.array[pos..pos+width], line);
+        if (line.len == 0) {
+            continue;
+        }
+        @memcpy(grid.array[pos..pos+@as(usize, @intCast(width))], line);
         pos += width;
     }
-
-    std.debug.print("\n", .{});
-    grid.prettyPrint();
 
     while (true) {
         if (fillGrid(grid) == 0) {
@@ -41,8 +39,6 @@ pub fn main() !void {
         }
     }
 
-    std.debug.print("\n", .{});
-    grid.prettyPrint();
     std.debug.print("{d}\n", .{grid.calcPrintTime()});
 }
 
