@@ -1,15 +1,6 @@
 const std = @import("std");
 const Day9_1 = @import("Day9_1");
-
-const Grid = struct {
-    width: u8,
-    height: u8,
-    array: []u8,
-
-    pub fn getAt(x: u8, y: u8) u8 {
-        return .array[x + y * .width];
-    }
-};
+const Grid = @import("grid.zig");
 
 pub fn main() !void {
     var gpa: std.heap.DebugAllocator(.{}) = .init;
@@ -30,11 +21,7 @@ pub fn main() !void {
         height += 1;
     }
 
-    var grid: Grid = .{
-        .width = width,
-        .height = height,
-        .array = try allocator.alloc(u8, width * height)
-    };
+    var grid: Grid = try Grid.construct(allocator, width, height);    
 
     spliterator.reset();
     var pos: u8 = 0;
