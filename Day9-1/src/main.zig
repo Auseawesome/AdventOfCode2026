@@ -32,5 +32,45 @@ pub fn main() !void {
         pos += width;
     }
 
-    std.debug.print("{s}\n", .{grid.array});
+    std.debug.print("\n", .{});
+    grid.prettyPrint();
+
+    while (true) {
+        if (fillGrid(grid) == 0) {
+            break;
+        }
+    }
+
+    std.debug.print("\n", .{});
+    grid.prettyPrint();
+}
+
+pub fn fillGrid(grid: Grid) u32 {
+    var changesMade: u32 = 0;
+
+    for (grid.array, 0..) |_, i| {
+        const x = @as(u8, @intCast(i % grid.width));
+        const y = @as(u8, @intCast(i / grid.width));
+
+        if (grid.array[i] != '.') {
+            continue;
+        }
+
+        const cons = grid.connectionsTo(x, y);
+
+        if (cons.flagSum() == 2) {
+            grid.array[i] = cons.toChar();
+            changesMade += 1;
+            continue;
+        }
+
+        const blocked = grid.blockedFrom(x, y);
+
+        if (blocked.flagSum() == 2) {
+            grid.array[i] = blocked.invert().toChar();
+            changesMade += 1;
+        }
+    }
+
+    return changesMade;
 }
