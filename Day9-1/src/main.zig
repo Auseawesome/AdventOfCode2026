@@ -34,41 +34,48 @@ pub fn main() !void {
     std.debug.print("{s}\n", .{grid.array});
 }
 
+const Connections = packed struct {
+    right: bool = false,
+    up: bool = false,
+    left: bool = false,
+    down: bool = false
+};
+
 // Bit pattern is right, up, left, down
-pub fn bitsToChar(bits: u4) u8 {
-    return switch (bits) {
-        0b1100 => 'L',
-        0b1010 => '-',
-        0b1001 => 'F',
-        0b0110 => 'J',
-        0b0101 => '|',
-        0b0011 => '7',
-        0b0000 => '.',
+pub fn connectionsToChar(cons: Connections) u8 {
+    return switch (cons) {
+        .{ .right = true, .up   = true } => 'L',
+        .{ .right = true, .left = true } => '-',
+        .{ .right = true, .down = true } => 'F',
+        .{ .up    = true, .left = true } => 'J',
+        .{ .up    = true, .down = true } => '|',
+        .{ .left  = true, .down = true } => '7',
+        .{} => '.',
         else   => "#"
     };
 }
 
 pub fn charToBits(char: u8) u4 {
     return switch (char) {
-        'L'  => 0b1100,
-        '-'  => 0b1010,
-        'F'  => 0b1001,
-        'J'  => 0b0110,
-        '|'  => 0b0101,
-        '7'  => 0b0011,
-        else => 0b0000
+        'L'  => .{ .right = true, .up   = true },
+        '-'  => .{ .right = true, .left = true },
+        'F'  => .{ .right = true, .down = true },
+        'J'  => .{ .up    = true, .left = true },
+        '|'  => .{ .up    = true, .down = true },
+        '7'  => .{ .left  = true, .down = true },
+        else => .{}
     };
 }
 
 pub fn charToBlocked(char: u8) u4 {
     return switch (char) {
-        'L'  => 0b0011,
-        '-'  => 0b0101,
-        'F'  => 0b0110,
-        'J'  => 0b1001,
-        '|'  => 0b1010,
-        '7'  => 0b1100,
-        '#'  => 0b1111,
-        else => 0b0000
+        'L'  => .{ .left  = true, .down = true },
+        '-'  => .{ .up    = true, .down = true },
+        'F'  => .{ .up    = true, .left = true },
+        'J'  => .{ .right = true, .down = true },
+        '|'  => .{ .right = true, .left = true },
+        '7'  => .{ .right = true, .up   = true },
+        '#'  => .{ .right = true, .up   = true, .left = true, .down = true },
+        else => .{}
     };
 }
