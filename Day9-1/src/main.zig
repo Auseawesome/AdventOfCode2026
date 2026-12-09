@@ -48,11 +48,11 @@ pub fn main() !void {
 pub fn fillGrid(grid: Grid) u32 {
     var changesMade: u32 = 0;
 
-    for (grid.array, 0..) |_, i| {
+    for (grid.array, 0..) |tile, i| {
         const x = @as(u8, @intCast(i % grid.width));
         const y = @as(u8, @intCast(i / grid.width));
 
-        if (grid.array[i] != '.') {
+        if (tile != '.') {
             continue;
         }
 
