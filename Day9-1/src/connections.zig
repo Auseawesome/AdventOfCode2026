@@ -25,7 +25,11 @@ pub const ConFlags = packed struct {
     }
 };
 
-pub fn fromChar(char: u8) u4 {
+pub fn all() ConFlags {
+    return .{ .right = true, .up = true, .left = true, .down = true };
+}
+
+pub fn fromChar(char: u8) ConFlags {
     return switch (char) {
         'L'  => .{ .right = true, .up   = true },
         '-'  => .{ .right = true, .left = true },
@@ -37,7 +41,7 @@ pub fn fromChar(char: u8) u4 {
     };
 }
 
-pub fn blockedFromChar(char: u8) u4 {
+pub fn blockedFromChar(char: u8) ConFlags {
     return switch (char) {
         'L'  => .{ .left  = true, .down = true },
         '-'  => .{ .up    = true, .down = true },
@@ -45,7 +49,7 @@ pub fn blockedFromChar(char: u8) u4 {
         'J'  => .{ .right = true, .down = true },
         '|'  => .{ .right = true, .left = true },
         '7'  => .{ .right = true, .up   = true },
-        '#'  => .{ .right = true, .up   = true, .left = true, .down = true },
+        '#'  => all(),
         else => .{}
     };
 }
