@@ -24,7 +24,7 @@ pub fn construct(allocator: Allocator, width: u8, height: u8) !Grid {
     return .{
         .width = width,
         .height = height,
-        .array = try allocator.alloc(u8, width * height)
+        .array = try allocator.alloc(u8, @as(usize, @intCast(width)) * @as(usize, @intCast(height)))
     };
 }
 
