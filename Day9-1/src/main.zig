@@ -1,6 +1,16 @@
 const std = @import("std");
 const Day9_1 = @import("Day9_1");
 
+const Grid = struct {
+    width: u8,
+    height: u8,
+    array: []u8,
+
+    pub fn getAt(x: u8, y: u8) u8 {
+        return .array[x + y * .width];
+    }
+};
+
 pub fn main() !void {
     var gpa: std.heap.DebugAllocator(.{}) = .init;
     const allocator = gpa.allocator();
@@ -19,16 +29,21 @@ pub fn main() !void {
         }
         height += 1;
     }
-    var grid: []u8 = try allocator.alloc(u8, width * height);
+
+    var grid: Grid = .{
+        .width = width,
+        .height = height,
+        .array = try allocator.alloc(u8, width * height)
+    };
 
     spliterator.reset();
     var pos: u8 = 0;
     while (spliterator.next()) |line| {
-        @memcpy(grid[pos..pos+width], line);
+        @memcpy(grid.array[pos..pos+width], line);
         pos += width;
     }
 
-    std.debug.print("{s}\n", .{grid});
+    std.debug.print("{s}\n", .{grid.array});
 }
 
 // Bit pattern is right, up, left, down
