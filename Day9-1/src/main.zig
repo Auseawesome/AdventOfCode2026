@@ -56,3 +56,16 @@ pub fn charToBits(char: u8) u4 {
         else => 0b0000
     };
 }
+
+pub fn charToBlocked(char: u8) u4 {
+    return switch (char) {
+        'L'  => 0b0011,
+        '-'  => 0b0101,
+        'F'  => 0b0110,
+        'J'  => 0b1001,
+        '|'  => 0b1010,
+        '7'  => 0b1100,
+        '#'  => 0b1111,
+        else => 0b0000
+    };
+}
