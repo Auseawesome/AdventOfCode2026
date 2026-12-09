@@ -83,3 +83,10 @@ pub fn blockedFrom(self: Grid, x: u8, y: u8) Connections.ConFlags {
 
     return cons;
 }
+
+pub fn prettyPrint(self: Grid) void {
+    for (0..self.height) |y| {
+        const i = y * self.width;
+        std.debug.print("{s}\n", .{self.array[i..i+self.width]});
+    }
+}
