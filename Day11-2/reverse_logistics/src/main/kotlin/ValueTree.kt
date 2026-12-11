@@ -5,6 +5,12 @@ abstract class ValueTree {
 
     abstract fun operateBack(operation: Operation): ValueTree
 
+    class Bare() : ValueTree() {
+        override fun operateOn(operation: Operation): ValueTree = this
+
+        override fun operateBack(operation: Operation): ValueTree = this
+    }
+
     data class Leaf(val value: Int) : ValueTree() {
         override fun operateOn(operation: Operation): ValueTree {
             return Leaf(operation.apply(value))
