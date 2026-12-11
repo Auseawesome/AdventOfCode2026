@@ -7,9 +7,7 @@ fun main() {
 
     val lines = file.readLines().reversed()
 
-    val potentialValues = ArrayList<Int>()
-
-    potentialValues.add(2026)
+    var potentialValues: ValueTree = ValueTree.Leaf(2026)
 
     lines.forEach { line ->
         val words = line.split(" ")
@@ -19,7 +17,9 @@ fun main() {
         else
             Operation.Sub(words[2].toInt())
 
+        potentialValues = potentialValues.operateBack(operation)
+
         println(words)
-        println(operation)
+        println(potentialValues)
     }
 }
