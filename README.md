@@ -24,11 +24,11 @@ Current languages:
 - 8-2: Python (In progress)
 - 9-1: Zig
 - 11-1: JavaScript
+- 11-2: Kotlin
 
 Planned languages:
 - C#
 - F#
-- Kotlin
 - Lua
 - Ruby
 - Scala
