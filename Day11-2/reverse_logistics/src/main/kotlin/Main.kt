@@ -27,22 +27,17 @@ fun main() {
     val file = File("data.txt")
 
     val operations = file.readLines().reversed().map(::parseOp)
-    val opSize = operations.size
 
-    var possibilities = 0
+    var ranges = listOf(OpBound(2026, 2026))
 
-    fun calcPossibilities(num: Long, line: Int) {
-        if (line >= opSize) {
-            possibilities++
-            if (possibilities % 1000000 == 0) {
-                println(possibilities)
-            }
-            return
-        }
+    operations.forEachIndexed { index, operation ->
+        ranges = operation.apply(ranges)
 
-        operations[line].applyBackwards(num).forEach {pos -> calcPossibilities(pos, line + 1)}
+        println()
+        println(index)
+        println(ranges.sumOf(OpBound::size))
     }
 
     println()
-    println(calcPossibilities(2026, 0))
+    println(ranges.sumOf(OpBound::size))
 }
