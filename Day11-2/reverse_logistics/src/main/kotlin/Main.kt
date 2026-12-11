@@ -17,13 +17,28 @@ fun main() {
         else
             Operation.Sub(words[2].toInt())
 
+        println(words)
+        println(operation)
+
         // If there is no if statement, directly apply and continue to next line
         if (words.size == 5) {
             potentialValues = potentialValues.operateBack(operation)
+            println(potentialValues)
             return@forEach
         }
 
-        println(words)
+        var condition = if (words[7] == "<")
+            Condition.LessThan(words[8].toInt())
+        else
+            Condition.GreaterThan(words[8].toInt())
+
+        var branchedOp = BranchedOperation(
+            condition,
+            operation
+        )
+
+        potentialValues = potentialValues.backBranch(branchedOp)
+        println(potentialValues)
     }
 
 
