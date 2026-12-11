@@ -17,13 +17,9 @@ fun main() {
         else
             Operation.Sub(words[2].toInt())
 
-        println(words)
-        println(operation)
-
         // If there is no if statement, directly apply and continue to next line
         if (words.size == 5) {
             potentialValues = potentialValues.operateBack(operation)
-            println(potentialValues)
             return@forEach
         }
 
@@ -38,8 +34,7 @@ fun main() {
         )
 
         potentialValues = potentialValues.backBranch(branchedOp)
-        println(potentialValues)
     }
 
-
+    println(potentialValues.calcTotal())
 }

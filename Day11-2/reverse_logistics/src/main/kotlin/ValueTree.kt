@@ -9,6 +9,8 @@ abstract class ValueTree {
 
     abstract fun backBranch(operation: BranchedOperation): ValueTree
 
+    abstract fun calcTotal() : Int
+
     class Bare : ValueTree() {
         override fun operateOn(operation: Operation): ValueTree = this
 
@@ -19,6 +21,8 @@ abstract class ValueTree {
         override fun backBranch(operation: BranchedOperation): ValueTree = this
 
         override fun toString(): String = "Bare"
+
+        override fun calcTotal(): Int = 0
     }
 
     data class Leaf(val value: Int) : ValueTree() {
@@ -37,6 +41,8 @@ abstract class ValueTree {
         override fun backBranch(operation: BranchedOperation): ValueTree {
             return operation.applyBackwards(value)
         }
+
+        override fun calcTotal(): Int = 1
 
         override fun toString(): String = "{$value}"
     }
@@ -69,6 +75,8 @@ abstract class ValueTree {
                 right.backBranch(operation)
             )
         }
+
+        override fun calcTotal(): Int = left.calcTotal() + right.calcTotal()
 
         override fun toString(): String = "( $left | $right )"
     }
