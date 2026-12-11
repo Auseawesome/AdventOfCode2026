@@ -5,10 +5,14 @@ abstract class ValueTree {
 
     abstract fun operateBack(operation: Operation): ValueTree
 
+    abstract fun operateBranch(operation: BranchedOperation): ValueTree
+
     class Bare() : ValueTree() {
         override fun operateOn(operation: Operation): ValueTree = this
 
         override fun operateBack(operation: Operation): ValueTree = this
+
+        override fun operateBranch(operation: BranchedOperation): ValueTree = this
     }
 
     data class Leaf(val value: Int) : ValueTree() {
@@ -18,6 +22,10 @@ abstract class ValueTree {
 
         override fun operateBack(operation: Operation): ValueTree {
             return Leaf(operation.applyBackwards(value))
+        }
+
+        override fun operateBranch(operation: BranchedOperation): ValueTree {
+            return Leaf(operation.apply(value))
         }
     }
 
@@ -33,6 +41,13 @@ abstract class ValueTree {
             return Branch(
                 left.operateOn(operation),
                 right.operateOn(operation)
+            )
+        }
+
+        override fun operateBranch(operation: BranchedOperation): ValueTree {
+            return Branch(
+                left.operateBranch(operation),
+                right.operateBranch(operation)
             )
         }
     }
