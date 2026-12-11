@@ -3,7 +3,7 @@ package dev.perxenic
 import java.io.File
 
 fun main() {
-    val name = "Kotlin"
+    val file = File("data.txt")
 
-    println("Hello, $name!")
+    println(file.readText())
 }
