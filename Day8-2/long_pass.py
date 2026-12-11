@@ -1,3 +1,5 @@
+import math
+
 
 seed = "" # Read string from file here
 
@@ -22,7 +24,7 @@ length_past_seed = desired_length - seed_length
 
 # Extension length is a triangle number
 
-num_extensions_needed = sqrt(2 * length_past_seed + 0.25) - 0.5
+num_extensions_needed = math.sqrt(2 * length_past_seed + 0.25) - 0.5
 
 # Highest length read from for an extension is 2e - 1
 # 1 -> 1
