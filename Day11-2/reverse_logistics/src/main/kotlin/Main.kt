@@ -20,11 +20,11 @@ fun main() {
         // If there is no if statement, directly apply and continue to next line
         if (words.size == 5) {
             potentialValues = potentialValues.operateBack(operation)
-            return
+            return@forEach
         }
 
         println(words)
     }
 
-    println(potentialValues)
+
 }
