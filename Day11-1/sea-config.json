@@ -1,0 +1,7 @@
+{
+    "main": "assembly.js",
+    "output": "assembly",
+    "assets": {
+        "data.txt": "./data.txt"
+    }
+}
