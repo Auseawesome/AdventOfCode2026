@@ -23,12 +23,12 @@ Current languages:
 - 8-1: Go
 - 8-2: Python (In progress)
 - 9-1: Zig
+- 11-1: JavaScript
 
 Planned languages:
 - C#
 - F#
 - Kotlin
-- JavaScript
 - Lua
 - Ruby
 - Scala
