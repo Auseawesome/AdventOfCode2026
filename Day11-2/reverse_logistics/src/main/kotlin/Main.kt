@@ -17,9 +17,14 @@ fun main() {
         else
             Operation.Sub(words[2].toInt())
 
-        potentialValues = potentialValues.operateBack(operation)
+        // If there is no if statement, directly apply and continue to next line
+        if (words.size == 5) {
+            potentialValues = potentialValues.operateBack(operation)
+            return
+        }
 
         println(words)
-        println(potentialValues)
     }
+
+    println(potentialValues)
 }
