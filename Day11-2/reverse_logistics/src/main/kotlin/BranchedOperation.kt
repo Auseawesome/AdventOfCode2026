@@ -1,33 +1,27 @@
 package dev.perxenic
 
 data class BranchedOperation(val condition: Condition, val operation: Operation) {
-    fun apply(acc: Int): Int = if (condition.check(acc))
+    fun apply(acc: Long): Long = if (condition.check(acc))
         operation.apply(acc)
     else
         acc
 
-    fun applyBackwards(acc: Int): ValueTree {
+    fun applyBackwards(acc: Long): Set<Long> {
         val previous = operation.applyBackwards(acc)
-
-        val accLeaf = ValueTree.Leaf(acc)
-        val prevLeaf = ValueTree.Leaf(previous)
 
         if (!condition.check(acc))
         {
             if (condition.check(previous)) {
-                return ValueTree.Branch(
-                    accLeaf,
-                    prevLeaf
-                )
+                return setOf(acc, previous)
             }
 
-            return accLeaf
+            return setOf(acc)
         }
 
         if (condition.check(previous)) {
-            return prevLeaf
+            return setOf(previous)
         }
 
-        return ValueTree.Bare()
+        return emptySet()
     }
 }

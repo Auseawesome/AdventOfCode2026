@@ -1,19 +1,19 @@
 package dev.perxenic
 
 abstract class Operation {
-    abstract fun apply(acc: Int): Int
+    abstract fun apply(acc: Long): Long
 
-    abstract fun applyBackwards(acc: Int): Int
+    abstract fun applyBackwards(acc: Long): Long
 
-    data class Add(val amount: Int): Operation() {
-        override fun apply(acc: Int): Int = acc + amount
+    data class Add(val amount: Long): Operation() {
+        override fun apply(acc: Long): Long = acc + amount
 
-        override fun applyBackwards(acc: Int): Int = acc - amount
+        override fun applyBackwards(acc: Long): Long = acc - amount
     }
 
-    data class Sub(val amount: Int): Operation() {
-        override fun apply(acc: Int): Int = amount - acc
+    data class Sub(val amount: Long): Operation() {
+        override fun apply(acc: Long): Long = amount - acc
 
-        override fun applyBackwards(acc: Int): Int = amount - acc
+        override fun applyBackwards(acc: Long): Long = amount - acc
     }
 }
